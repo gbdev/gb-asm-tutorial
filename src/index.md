@@ -43,12 +43,14 @@ You can also help **translating** the tutorial on [Crowdin](https://crowdin.com/
 
 **In short**:
 
-- Code within the tutorial is essentially **public domain**, meaning that you are allowed to copy it freely without restrictions.
+- The example code used to demonstrate the topics covered (*tutorial code*) is essentially **public domain**, meaning that you are allowed to copy it freely without restriction.
+- *Third-party resources* are provided under their own licenses, separate to the *tutorial code*. This book only suggests resources that are freely available under liberal terms, but you should always check the license of any resources you use.
 - You are free to copy the tutorial's contents (prose, diagrams, etc.), modify them, and share that, but you must give credit and license any copies under the same license.
 - This site's _source code_ can be freely copied, but you must give a license and copyright notice.
 
 **Full details**, please follow these links for more information on the respective licenses:
 
-- All the code contained within the tutorial itself is licensed under <a rel="license" href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. _To the extent possible under law, all copyright and related or neighboring rights to code presented within GB ASM Tutorial have been waived._
+- The code presented throughout the book as a demonstration of the topics covered (the *tutorial code*) is licensed under <a rel="license" href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. _To the extent possible under law, all copyright and related or neighboring rights to code presented within GB ASM Tutorial have been waived._
+- Some lessons cover *third-party resources* which are dependencies required to build the *tutorial code* as presented. Each *third-party resource* is provided under terms set out by the (third-party) provider. *Third-party resources* are **not** covered by the *tutorial code* license above.
 - The contents (prose, images, etc.) of this tutorial are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
 - Code used to display and format the site is licensed under the [MIT License](https://github.com/gbdev/gb-asm-tutorial/blob/master/LICENSE) unless otherwise specified.
