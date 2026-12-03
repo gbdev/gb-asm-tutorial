@@ -60,7 +60,11 @@ To help translate the tutorial, join the [project on Crowdin](https://crowdin.co
 
 Different parts of gb-asm-tutorial are subject to different licenses:
 
-- All the code contained within the tutorial itself is licensed under <a rel="license" href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. *To the extent possible under law, all copyright and related or neighboring rights to code presented within GB ASM Tutorial have been waived. This work is published from France.*
+- The *tutorial code* is licensed under <a rel="license" href="http://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. _To the extent possible under law, all copyright and related or neighboring rights to code presented within GB ASM Tutorial have been waived. This work is published from France._
+	- Several *third-party resources* (dependencies of the *tutorial code*) are included (tracked) in the repo:
+		- [sporbs_lib.asm](./galactic-armada/libs/sporbs_lib.asm) from [gb-sprobj-lib](https://github.com/evie-calico/gb-sprobj-lib) (license text in source file)
+		- [text-font.png](./galactic-armada/src/resources/backgrounds/text-font.png) is based on [Area51](https://damieng.com/typography/zx-origins/area51/) by [DamienG](https://damieng.com)
+		- [hardware.inc](https://github.com/gbdev/hardware.inc) (CC0)
 - The contents (prose, images, etc.) of this tutorial are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
 - Code used to display and format the site is licensed under the [MIT License](https://github.com/gbdev/gb-asm-tutorial/blob/master/LICENSE) unless otherwise specified.
 - The code related to the i18n support is originally from Google's [Comprehensive Rust](https://github.com/google/comprehensive-rust) and is released under the [Apache License 2.0](https://github.com/gbdev/gb-asm-tutorial/blob/master/i18n-helpers/LICENSE).
