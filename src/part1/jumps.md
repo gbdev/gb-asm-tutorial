@@ -77,7 +77,7 @@ Since `bc` contains the amount of bytes that still need to be copied, it's trivi
 
 :::danger
 
-`dec` usually updates flags, but unfortunately `dec bc` doesn't, so we must check if `bc` reached 0 manually.
+`dec` updates flags with [8-bit arithmetic](https://rgbds.gbdev.io/docs/master/gbz80.7#DEC_r8), but unfortunately `dec bc` uses [16-bit arithmetic](https://rgbds.gbdev.io/docs/master/gbz80.7#DEC_r16), so it doesn't. We must check if `bc` reached 0 manually.
 
 :::
 
