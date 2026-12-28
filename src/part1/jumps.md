@@ -77,7 +77,7 @@ Since `bc` contains the amount of bytes that still need to be copied, it's trivi
 
 :::danger
 
-`dec` updates flags when called with [8-bit registers](https://rgbds.gbdev.io/docs/master/gbz80.7#DEC_r8), but
+`dec` updates flags when called with [8-bit inputs](https://rgbds.gbdev.io/docs/master/gbz80.7#DEC_r8), but
 unfortunately [`dec bc`](https://rgbds.gbdev.io/docs/master/gbz80.7#DEC_r16) uses a dedicated
 [16-bit Increment/Decrement Unit (IDU)](https://gekkio.fi/files/gb-docs/gbctr.pdf#%5B%7B%22num%22%3A12735%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C56.692913%2C795.19684%2C0%5D),
 which bypasses the Arithmetic Logic Unit (ALU). The IDU doesn't update flags like the ALU does, so we must check if `bc` reached 0 manually.
