@@ -51,6 +51,13 @@ Let's add the following just after the `CopyTilemap` loop:
 
 This is a good time to do that, since just like VRAM, the screen must be off to safely access OAM.
 
+:::tip STARTOF
+
+The [STARTOF(OAM)](https://rgbds.gbdev.io/docs/master/rgbasm.5#STARTOF) function could also be written as
+`$FE00`. `STARTOF` produces a constant for the start of any [section](https://rgbds.gbdev.io/docs/master/rgbasm.5#SECTIONS).
+
+:::
+
 Once OAM is clear, we can draw an object by writing its properties.
 
 ```rgbasm,linenos,start={{#line_no_of "" ../../unbricked/objects/main.asm:init-object}}
