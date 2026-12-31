@@ -53,7 +53,7 @@ This is a good time to do that, since just like VRAM, the screen must be off to 
 
 :::tip STARTOF
 
-The [STARTOF(OAM)](https://rgbds.gbdev.io/docs/master/rgbasm.5#STARTOF) function call could also be written as
+The [STARTOF(OAM)](https://rgbds.gbdev.io/docs/master/rgbasm.5#STARTOF) assembler directive could also be written as
 `$FE00`. `STARTOF(arg)` produces the address of the start of the provided [section](https://rgbds.gbdev.io/docs/master/rgbasm.5#SECTIONS).
 
 :::
