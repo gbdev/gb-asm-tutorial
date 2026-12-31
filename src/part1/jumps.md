@@ -80,7 +80,7 @@ Since `bc` contains the amount of bytes that still need to be copied, it's trivi
 The [`dec`](https://rgbds.gbdev.io/docs/master/gbz80.7#DEC_r16) mnemonic with a
 16-bit operand represents an instruction that routes to a dedicated 16-bit
 Increment/Decrement Unit (IDU). This bypasses the Arithmetic Logic Unit (ALU),
-and the IDU doesn't update flags like the ALU does, so we must check if `bc`
+and the IDU doesn't update flags like the ALU does. We must check if `bc`
 reached 0 manually.
 
 :::
