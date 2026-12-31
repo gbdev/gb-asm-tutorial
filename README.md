@@ -15,7 +15,7 @@ To deploy gb-asm-tutorial locally:
 1. Install [Rust](https://www.rust-lang.org/tools/install) and [mdBook](https://github.com/rust-lang/mdBook#readme).
   mdBook powers the book itself, Rust is used for some custom plugins.
   ```bash
-  $ cargo install mdbook@0.5.2
+  $ cargo install --locked mdbook@0.5.2
   ```
 2. Within a terminal pointed at the directory `book.toml` is in, run mdBook commands:
 
