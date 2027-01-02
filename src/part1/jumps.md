@@ -77,7 +77,11 @@ Since `bc` contains the amount of bytes that still need to be copied, it's trivi
 
 :::danger
 
-`dec` usually updates flags, but unfortunately `dec bc` doesn't, so we must check if `bc` reached 0 manually.
+The [`dec`](https://rgbds.gbdev.io/docs/gbz80.7#DEC_r16) mnemonic with a
+16-bit operand represents an instruction that routes to a dedicated 16-bit
+Increment/Decrement Unit (IDU). This bypasses the Arithmetic Logic Unit (ALU),
+and the IDU doesn't update flags like the ALU does. We must check if `bc`
+reached 0 manually.
 
 :::
 
@@ -102,6 +106,64 @@ Since we're jumping _backwards_, we will repeat the instructions again: we have 
 
 Okay, we've been talking about the code a lot, and we have seen it run, but we haven't really seen _how_ it runs.
 Let's watch the magic unfold in slow-motion in the next lesson!
+
+:::challenge Challenge!
+
+1. Write a program to decrement a 16-bit number in `bc` using only 8-bit
+   operands.
+2. How many cycles does this program use to decrement a number and check for 0
+   compared to the program above?
+
+<details><summary>Answer (Click me!)</summary>
+
+### Answer 1
+---
+
+There are many ways to decrement. Here's an example using only instructions and flags you've already seen:
+
+```
+	; if the low bits were 0, we'll need to also
+	; decrement the high bits, otherwise skip
+	ld a, 0
+	cp a, c
+	jr nz, DecLowBits
+	dec b
+DecLowBits:
+	dec c
+	; we need both the high bits and the low bits
+	; to be zero for us to set the z flag, so we
+	; still need to check manually.
+	ld a, b
+	or a, c
+```
+
+### Answer 2
+---
+
+The 8-bit version and the 16-bit version both end with the same instructions
+
+```
+ld a, b
+or a, c
+```
+
+so we only need to compare
+[`dec bc`](https://rgbds.gbdev.io/docs/gbz80.7#DEC_r16) (2 cycles) and
+the first part of the answer above.
+
+- [`ld a, 0`](https://rgbds.gbdev.io/docs/gbz80.7#LD_r8,n8) -- 2 cycles
+- [`cp a, c`](https://rgbds.gbdev.io/docs/gbz80.7#CP_A,n8) -- 2 cycles
+- [`jr nz, DecLowBits`](https://rgbds.gbdev.io/docs/gbz80.7#JR_cc,n16) -- Cycles: 3 taken / 2 untaken
+- [`dec b`](https://rgbds.gbdev.io/docs/gbz80.7#DEC_r8) -- 1 cycle (or skipped if previous jump was taken)
+- [`dec c`](https://rgbds.gbdev.io/docs/gbz80.7#DEC_r8) -- 1 cycle
+- The total is 2 + 2 + 3 + 0 (skipped) + 1 or 2 + 2 + 2 + 1 + 1, which is 8 cycles in either case.
+
+Therefore, we save 8 - 2 = 6 cycles by using the 16-bit decrement compared to
+implementing one ourselves.
+
+</details>
+
+:::
 
 ---
 
